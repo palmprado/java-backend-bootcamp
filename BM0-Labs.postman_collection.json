@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "be8b4ae7-c6a0-4b0a-ba3b-7be87f46ee69",
+    "name": "Bootcamp Módulo 0 — Labs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45783261",
+    "_collection_link": "https://go.postman.co/collection/45783261-be8b4ae7-c6a0-4b0a-ba3b-7be87f46ee69?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar todos los todos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));\r",
+              "\r",
+              "pm.test('Response is array', () => {\r",
+              "    pm.expect(pm.response.json()).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              "pm.test('Array has items', () => {\r",
+              "    pm.expect(pm.response.json().length).to.be.greaterThan(0);\r",
+              "}); "
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/todos?=",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "todos"
+          ],
+          "query": [
+            {
+              "key": null,
+              "value": "",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener todo por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));\r",
+              "\r",
+              "pm.test('Response is array', () => {\r",
+              "    pm.expect(pm.response.json()).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              "pm.test('Array has items', () => {\r",
+              "    pm.expect(pm.response.json().length).to.be.greaterThan(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/todos/99999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "todos",
+            "99999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
